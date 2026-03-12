@@ -1,0 +1,76 @@
+<h1>livros</h1>
+<form action="/livros/" method="POST">{% csrf_token %}
+   <h4>Autor</h4>
+   <input type="text" name="autor">
+   <h4>Titulo</h4>
+   <input type="text" name="titulo">
+   <h4>Preço</h4>
+   <input type="number" name="preco">
+   <h4>Editora</h4>
+   <input type="text" name="editora">
+   <h4>Ano de Publicação </h4>
+   <input type="int" name="ano">
+   <h4>Numero de Páginas</h4>
+   <input type="int" name="paginas">
+   <h4>ISBN</h4>
+   <input type="int" name="isbn">
+   <h4>Categoria</h4>
+   <input type="text" name="categoria">
+   <h4>Idioma</h4>
+   <input type="text" name="idioma">
+   <h4>Descrição</h4>
+   <input type="text" name="descrição">
+   <h4>Cadastro</h4>
+   <input type="text" name="cadastro"><br><br>
+   <input type="submit" name="enviar">
+
+<table class="table">
+   <thread>
+       <tr>
+           <th scope="col">Autor</th>
+           <th scope="col">Titulo</th>
+           <th scope="col">Preco</th>
+           <th scope="col">Editora</th>
+           <th scope="col">Ano</th>
+           <th scope="col">Paginas</th>
+           <th scope="col">ISBN</th>
+           <th scope="col">Idioma</th>
+           <th scope="col">Categoria</th>
+           <th scope="col">Cadastro</th>
+           <th scope="col">Descrição</th>
+           <th scope="col">Deletar</th>
+
+
+
+       </tr>
+   </thread>
+   <tbody>
+{%for i in livros%}
+   <tr>
+   <td>{{i.autor}}</td>
+   <td>{{i.titulo}}</td>
+   <td>{{i.preco}}</td>
+   <td>{{i.editora}}</td>
+   <td>{{i.ano}}</td>
+   <td>{{i.paginas}}</td>
+   <td>{{i.isbn}}</td>
+   <td>{{i.idioma}}</td>
+   <td>{{i.categoria}}</td>
+   <td>{{i.cadastro}}</td>
+   <td>{{i.descrição}}</td>
+   <td><a href="/deletarlivros/{{i.id}}" class="danger">Deletar</a>
+
+   
+   </td>
+
+
+{%endfor%}
+
+
+
+
+</tr>
+</table>
+</tbody>
+</form>
+<a href="/">Voltar</a>
